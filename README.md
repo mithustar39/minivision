@@ -4,8 +4,6 @@ Offline PCB (printed circuit board) visual defect inspection prototype.
 
 MiniVision uses computer vision and machine learning to find and localize visible defects in PCB images. It is an engineering prototype whose main purpose is to explore software engineering, computer vision, embedded deployment, and performance optimization together.
 
-> **Scope note:** this is a learning prototype, not a production or industrial-grade inspection system.
-
 ## Goals
 
 - Build an end-to-end pipeline: image input → preprocessing → defect detection → results.
@@ -74,7 +72,6 @@ On Linux/Raspberry Pi, activation is `source .venv/bin/activate`. Dataset downlo
 
 ## Development workflow
 
-Each working increment gets a small commit with a descriptive message and is pushed to `origin/main`. Broken intermediate states stay local. No synthetic or placeholder commits are added just to make the history look busy.
 
 ## Evidence
 
