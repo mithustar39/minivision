@@ -28,7 +28,7 @@ Status: plan only. No measurements have been taken; every value must be filled i
 | Training laptop GPU / RAM | RTX GPU, 16 GB system RAM |
 | Raspberry Pi 4 | 4 GB RAM (OS version and thermals TBD) |
 | Python / PyTorch / ONNX Runtime versions | TBD |
-| Dataset version and split | DeepPCB upstream clone; official 1000/500 split (group overlap noted); final policy TBD |
+| Dataset version and split | DeepPCB upstream clone; 4-fold group cross-validation across 11 board groups |
 | Input resolution | 640×640 test/template pairs |
 
 ## Planned comparisons

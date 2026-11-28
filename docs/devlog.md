@@ -175,3 +175,52 @@ The baseline finds about 92% of real defects but draws far too many boxes, so pr
 
 1. Decide the split policy (official vs. group-disjoint) before model training.
 3. Add PyTorch/ONNX dependencies only when that component starts.
+
+## 2026-11-27 — Validation plan chosen
+
+### Goal
+
+Close the split decision before model preparation begins.
+
+### Decision
+
+Use **4-fold group cross-validation** as the primary validation plan. Whole board groups are held out; the official 1,000/500 split is no longer the main result.
+
+### Data used for the decision
+
+Group sizes from all 1,500 images:
+
+| Group | Images |
+| --- | --- |
+| group20085 | 325 |
+| group00041 | 221 |
+| group13000 | 216 |
+| group12100 | 146 |
+| group92000 | 120 |
+| group77000 | 107 |
+| group44000 | 100 |
+| group12300 | 98 |
+| group50600 | 79 |
+| group90100 | 74 |
+| group12000 | 14 |
+
+Proposed folds, balanced by image count while keeping groups whole:
+
+| Fold | Groups | Test images |
+| --- | --- | --- |
+| 1 | group20085, group90100 | 399 |
+| 2 | group00041, group77000 | 328 |
+| 3 | group13000, group44000, group50600 | 395 |
+| 4 | group12100, group92000, group12000, group12300 | 378 |
+
+### Consequences
+
+- Four training runs and four evaluations are required.
+- The result estimates generalization to unseen board designs and shows variance across folds.
+- This costs substantially more compute than a single official-split run.
+
+### Next steps
+
+1. Implement the fold splitter and annotation converter.
+2. Add PyTorch dependencies.
+3. Train the first fold and measure actual runtime before scheduling the remaining three.

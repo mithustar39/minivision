@@ -48,7 +48,7 @@ Design choices with their practical consequences for the system.
 | PyTorch → ONNX for deployment | Train locally; run the same model on x86 and ARM through ONNX Runtime | Extra export and prediction-consistency step | Planned |
 | No cloud dependencies | Fully offline and no paid APIs | No external acceleration available | Applied as a constraint |
 | Prefer patch classification if detection training stalls | Simpler training pipeline and export | Box location limited to patch grid; more patches to process per image | Contingency |
-| Official vs. group-disjoint split | To be decided | To be decided | Open |
+| 4-fold group cross-validation as primary validation | Honest generalization estimate across board designs; measures variance | Four training runs and four evaluations | Chosen |
 
 ### Questions resolved while reading the data and code
 
@@ -62,7 +62,7 @@ Design choices with their practical consequences for the system.
 
 ## Constraints and open questions
 
-- DeepPCB has been inspected: 640×640 test/template pairs, whitespace-separated `x1 y1 x2 y2 type` boxes, 1,000/500 official split. Two caveats: split image paths need a `_test.jpg` suffix, and some `groupNNNNN` prefixes occur in both splits. The split policy (official vs. group-disjoint) is still an open decision.
+- DeepPCB has been inspected: 640×640 test/template pairs, whitespace-separated `x1 y1 x2 y2 type` boxes, 1,000/500 official split. Two caveats: split image paths need a `_test.jpg` suffix, and some `groupNNNNN` prefixes occur in both splits. Validation will use 4-fold group cross-validation with whole groups held out, not the official split.
 - Training requires another laptop with an RTX GPU; this laptop has only integrated Intel Iris Xe graphics.
 - Raspberry Pi OS version, ONNX Runtime availability, and storage must be checked on the Pi itself.
 - Camera/webcam input is optional and only after file-based inference works.
