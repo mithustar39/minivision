@@ -35,15 +35,30 @@ The provisional pipeline and data/benchmark paths are recorded in the [README ar
 5. **Training path:** dataset → annotation conversion → training on another laptop with an RTX GPU → evaluation → ONNX export.
 6. **Benchmark harness:** same images and preprocessing across devices; separate timing of preprocessing, inference, and postprocessing.
 
-## Design decisions so far
+## Trade-offs and decisions
 
-| Decision | Reason | Status |
-| --- | --- | --- |
-| Classical CV baseline before ML | Gives a reference point and teaches what simple differencing can/cannot do | Implemented — qualitative check |
-| Use DeepPCB as the initial dataset | Public dataset with visible-defect annotations and aligned image pairs | Not yet inspected |
-| PyTorch → ONNX for deployment | Trains locally; ONNX Runtime supports x86 and ARM | Planned |
-| Keep datasets and weights out of Git | Large binary files would bloat repository history; download/generate them instead | Applied in `.gitignore` |
-| No cloud dependencies | Offline requirement and cost control | Applied as a constraint |
+Design choices with their practical consequences for the system.
+
+| Decision | Gained | Cost accepted | Status |
+| --- | --- | --- | --- |
+| Classical CV baseline before ML | Reference point with no training required | Fixed rules cannot classify defect types and produce many false positives | Done — measured on 500 test images |
+| Use DeepPCB as the initial dataset | Aligned pairs and visible-defect boxes already available | Research-only licence; stale split paths; group overlap between splits | Inspected |
+| Keep datasets and weights out of Git | Clean repository history | Data and weights must be downloaded/generated separately | Applied in `.gitignore` |
+| Use dilation 13 for the baseline | Recall 0.9197 — few real defects missed | Precision 0.4208 from false alarms; nearby defects can merge into one box | Applied |
+| PyTorch → ONNX for deployment | Train locally; run the same model on x86 and ARM through ONNX Runtime | Extra export and prediction-consistency step | Planned |
+| No cloud dependencies | Fully offline and no paid APIs | No external acceleration available | Applied as a constraint |
+| Prefer patch classification if detection training stalls | Simpler training pipeline and export | Box location limited to patch grid; more patches to process per image | Contingency |
+| Official vs. group-disjoint split | To be decided | To be decided | Open |
+
+### Questions resolved while reading the data and code
+
+- **Which image has defects?** `*_test.jpg` is the defective board; `*_temp.jpg` is the clean template. Confirmed by inspecting the files.
+- **Do the split files point to real images?** No. All 1,500 paths lack the `_test.jpg` suffix. The loader repairs this before reading.
+- **Are annotations comma-separated?** No. The upstream README says they are, but real files use spaces: `x1 y1 x2 y2 type`. After correcting the parser, 0 boxes were malformed.
+- **Are labels circles?** No. They are axis-aligned rectangles with a class ID.
+- **Is "test image" the same as "test split"?** No. Every test-split image has defects. The split is practice data versus held-out evaluation data.
+- **Does a dilation value mean a number of images?** No. It is the size of the square kernel in pixels. Larger values inflate blobs more.
+- **Can parameters be chosen using the test split?** No. Dilation was chosen on a 100-image training subset, then evaluated once on the test split.
 
 ## Constraints and open questions
 
