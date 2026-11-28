@@ -32,14 +32,13 @@ flowchart TD
     O["Raspberry Pi CPU"] --> M
     C --> M
     M --> P["Latency, Memory and Accuracy Comparison"]
-
-    R --> S["Loop Ordering, Cache Blocking and Multithreading"]
 ```
 
 This diagram is a plan, not a description of finished code. It will change where real results or feasibility require it.
 
 ## Technology stack
 
+Python, OpenCV, NumPy, Matplotlib, PyTorch, ONNX, ONNX Runtime, Git/GitHub, Linux/Raspberry Pi OS. Dependencies are added to `requirements.txt` only when the corresponding component is implemented.
 
 ## Current status (2026-11-27)
 

@@ -19,14 +19,6 @@
 | RTX laptop GPU | TBD | Not measured | Not measured | Not measured | Not measured | TBD | TBD |
 | Raspberry Pi 4 CPU | TBD | Not measured | Not measured | Not measured | Not measured | TBD | TBD |
 
-
-| Implementation | Matrix size | Time | Speedup vs. naive | Evidence |
-| --- | --- | --- | --- | --- |
-| Naive | TBD | Not measured | — | TBD |
-| Loop reordering | TBD | Not measured | Not measured | TBD |
-| Cache blocking | TBD | Not measured | Not measured | TBD |
-| Multithreaded | TBD | Not measured | Not measured | TBD |
-
 ## Limitations and lessons learned
 
 To be written after implementation and measurement. No claims are made in advance.
