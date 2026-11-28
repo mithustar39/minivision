@@ -1,0 +1,75 @@
+# MiniVision
+
+Offline PCB (printed circuit board) visual defect inspection prototype.
+
+MiniVision uses computer vision and machine learning to find and localize visible defects in PCB images. It is an engineering prototype whose main purpose is to explore software engineering, computer vision, embedded deployment, and performance optimization together.
+
+> **Scope note:** this is a learning prototype, not a production or industrial-grade inspection system.
+
+## Goals
+
+- Build an end-to-end pipeline: image input → preprocessing → defect detection → results.
+- Deploy inference locally on a Raspberry Pi 4 (4 GB RAM).
+- Measure latency, memory use, and accuracy across CPU, GPU, and Raspberry Pi.
+- Document decisions, debugging, and evidence so the work can be explained clearly.
+
+## Architecture (provisional)
+
+```mermaid
+flowchart TD
+    A["PCB Image Input"] --> B["Image Preprocessing"]
+    B --> C["Defect Detection Model"]
+    C --> D["Post-processing"]
+    D --> E["Defect Classification and Localization"]
+    E --> F["Inspection Results"]
+
+    G["DeepPCB Dataset"] --> H["Data Preparation"]
+    H --> I["Model Training on GPU Laptop"]
+    I --> J["Model Evaluation"]
+    J --> K["ONNX Export"]
+    K --> C
+
+    L["PC CPU"] --> M["Performance Benchmarking"]
+    N["PC GPU"] --> M
+    O["Raspberry Pi CPU"] --> M
+    C --> M
+    M --> P["Latency, Memory and Accuracy Comparison"]
+
+    R --> S["Loop Ordering, Cache Blocking and Multithreading"]
+```
+
+This diagram is a plan, not a description of finished code. It will change where real results or feasibility require it.
+
+## Technology stack
+
+
+## Current status (2026-11-27)
+
+| Component | Status |
+| --- | --- |
+| Development environment inspection | Done |
+| GitHub repository and initial documentation | Done |
+| DeepPCB download and annotation inspection | Not started |
+| Classical CV baseline | Not started |
+| Model training and evaluation | Not started |
+| ONNX export and Raspberry Pi deployment | Not started |
+| Performance benchmarking | Not started |
+
+## Setup
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+On Linux/Raspberry Pi, activation is `source .venv/bin/activate`. Dataset download and model files are deliberately not committed; instructions will be added when the dataset format is known.
+
+## Documentation
+
+- [Design](docs/design.md) — problem, requirements, architecture, decisions.
+- [Development log](docs/devlog.md) — what was done, problems encountered, next steps.
+- [Experiments](docs/experiments.md) — setup, hypotheses, benchmark methodology.
+- [Results](docs/results.md) — measured outcomes and limitations.
+
+No performance or accuracy numbers are claimed yet. Measurements will be recorded in `docs/results.md` only after they are taken.
