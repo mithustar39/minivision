@@ -1,0 +1,18 @@
+{
+  "split": "test.txt (500 images)",
+  "ground_truth_boxes": 3140,
+  "predicted_boxes": 6863,
+  "true_positives": 2888,
+  "false_positives": 3975,
+  "false_negatives": 252,
+  "precision": 0.4208,
+  "recall": 0.9197,
+  "f1": 0.5774,
+  "parameters": {
+    "threshold": 50,
+    "min_area": 50,
+    "dilation": 13,
+    "iou_threshold": 0.33
+  },
+  "notes": "Box-level matching only; the baseline does not predict defect classes."
+}

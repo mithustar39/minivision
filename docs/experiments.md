@@ -39,4 +39,4 @@ Status: plan only. No measurements have been taken; every value must be filled i
 
 ## Current evidence
 
-Initial qualitative evidence only: the differencing baseline was run on three sample images and compared visually with ground-truth boxes. No aggregate metric has been computed. See [results.md](results.md) for measured results when they exist.
+The differencing baseline has been evaluated on all 500 official test images: precision 0.4208, recall 0.9197, F1 0.5774. The dilation parameter was chosen on a 100-image training subset first. See [results.md](results.md) and [baseline_metrics.json](../benchmarks/baseline_metrics.json).

@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 
-def find_defects(test_gray, template_gray, threshold, min_area):
+def find_defects(test_gray, template_gray, threshold, min_area, dilation=3):
     """Return bounding boxes of regions where the two images differ."""
     difference = cv2.absdiff(test_gray, template_gray)
 
@@ -15,7 +15,7 @@ def find_defects(test_gray, template_gray, threshold, min_area):
 
     kernel = np.ones((3, 3), dtype=np.uint8)
     cleaned = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
-    enlarged = cv2.dilate(cleaned, kernel)
+    enlarged = cv2.dilate(cleaned, np.ones((dilation, dilation), dtype=np.uint8))
 
     contours, _ = cv2.findContours(
         enlarged, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
@@ -55,6 +55,7 @@ def main():
     parser.add_argument("--annotation", type=Path)
     parser.add_argument("--threshold", type=int, default=50)
     parser.add_argument("--min-area", type=int, default=50)
+    parser.add_argument("--dilate", type=int, default=3)
     args = parser.parse_args()
 
     for path in (args.test, args.template):
@@ -65,7 +66,9 @@ def main():
     test_gray = cv2.cvtColor(test_color, cv2.COLOR_BGR2GRAY)
     template_gray = cv2.imread(str(args.template), cv2.IMREAD_GRAYSCALE)
 
-    boxes = find_defects(test_gray, template_gray, args.threshold, args.min_area)
+    boxes = find_defects(
+        test_gray, template_gray, args.threshold, args.min_area, args.dilate
+    )
     result = test_color
     if args.annotation:
         truth = read_annotations(args.annotation)

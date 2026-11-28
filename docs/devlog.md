@@ -118,3 +118,60 @@ Some candidates merge two nearby defects or land on alignment noise; several rea
 1. Review the comparison image visually.
 2. Decide the split policy before any training.
 3. Choose a model approach.
+
+## 2026-11-27 — Baseline evaluation on the full test split (part 4)
+
+### Goal
+
+Turn the three spot checks into a real measured result on all 500 official test images.
+
+### Implemented
+
+- Added `src/evaluate_baseline.py`. It repairs the stale split paths, runs `find_defects` on each pair, and matches predictions to ground truth using IoU ≥ 0.33.
+- Added `--split`, `--limit`, and `--dilate` arguments so development and final evaluation use the same code.
+- Added a `--dilate` argument to `cv_baseline.py` as well.
+- Saved the final measurement in `benchmarks/baseline_metrics.json`.
+
+### Problem found and corrected
+
+I first compared dilation values on the test split. That is test-set tuning: choosing a parameter using the final exam makes the score optimistic. I deleted those exploratory files and repeated the choice on the first 100 images of `trainval.txt` instead.
+
+Training-subset sweep (100 images):
+
+| Dilation | F1 |
+| --- | --- |
+| 3 | 0.028 |
+| 5 | 0.096 |
+| 7 | 0.201 |
+| 9 | 0.365 |
+| 11 | 0.559 |
+| 13 | 0.633 |
+
+Dilation 13 was chosen from this training subset and then evaluated once on the test split.
+
+### Final baseline result
+
+| Metric | Value |
+| --- | --- |
+| Ground-truth boxes | 3,140 |
+| Predicted boxes | 6,863 |
+| True positives | 2,888 |
+| False positives | 3,975 |
+| False negatives | 252 |
+| Precision | 0.4208 |
+| Recall | 0.9197 |
+| F1 | 0.5774 |
+
+### Interpretation
+
+The baseline finds about 92% of real defects but draws far too many boxes, so precision is only 42%. It is a useful reference, not a usable inspector. Any model we train should clearly beat this F1 and, importantly, reduce false positives.
+
+### Decisions
+
+- Keep only the final metrics JSON in Git; exploratory sweep files were deleted.
+- Evaluate boxes without class labels because the baseline does not classify defects.
+
+### Next steps
+
+1. Decide the split policy (official vs. group-disjoint) before model training.
+3. Add PyTorch/ONNX dependencies only when that component starts.
