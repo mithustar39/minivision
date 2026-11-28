@@ -66,5 +66,3 @@ Design choices with their practical consequences for the system.
 - Training requires another laptop with an RTX GPU; this laptop has only integrated Intel Iris Xe graphics.
 - Raspberry Pi OS version, ONNX Runtime availability, and storage must be checked on the Pi itself.
 - Camera/webcam input is optional and only after file-based inference works.
-
-

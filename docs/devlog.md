@@ -10,8 +10,10 @@ Inspect the development environment, create the repository, and establish initia
 
 ### Environment
 
-- Laptop: ASUS VivoBook X515EA; Intel i7-1165G7 (4 cores / 8 threads); 16 GB RAM; Intel Iris Xe integrated graphics; ~391 GB free on `C:`.
+- This laptop: ASUS VivoBook X515EA; ~391 GB free on `C:`.
+- This laptop uses an Intel i7-1165G7 (4 cores / 8 threads) with 16 GB RAM and Intel Iris Xe integrated graphics.
 - No NVIDIA GPU or `nvidia-smi` on this machine.
+- Another laptop has an RTX GPU and will be used for training.
 - Python 3.12.4; Git 2.55; GitHub CLI 2.102 logged in as `mithustar39`; `g++` 16.1.0 (MSYS2).
 - Existing Python packages: NumPy, Pillow, pandas. Missing: OpenCV, PyTorch, ONNX, ONNX Runtime, Matplotlib, scikit-learn.
 - No existing `minivision` repository on GitHub.
@@ -23,8 +25,6 @@ Inspect the development environment, create the repository, and establish initia
 - Added `requirements.txt` with the first three dependencies only: NumPy, OpenCV, Matplotlib.
 - Added `README.md` and the initial docs: `design.md`, `devlog.md`, `experiments.md`, `results.md`.
 - Created a `.venv` in the project folder and installed the stage-1 dependencies: NumPy 2.5.5, OpenCV 4.14.0.94, Matplotlib 3.11.2 (verified by import).
-
-
 
 ### Results
 
@@ -41,7 +41,6 @@ Repository skeleton and baseline documentation created. No dataset inspection, t
 ### Goal
 
 Record the updated constraints and inspect the actual DeepPCB files before choosing a model or writing training code.
-
 
 ### Implemented
 
@@ -106,7 +105,6 @@ Some candidates merge two nearby defects or land on alignment noise; several rea
 
 - Keep parameters as command-line arguments so experiments do not require editing code.
 - Do not compute precision/recall yet; the goal at this stage is visual understanding.
-
 
 ### Problems
 
@@ -174,6 +172,7 @@ The baseline finds about 92% of real defects but draws far too many boxes, so pr
 ### Next steps
 
 1. Decide the split policy (official vs. group-disjoint) before model training.
+2. Choose a small model approach.
 3. Add PyTorch/ONNX dependencies only when that component starts.
 
 ## 2026-11-27 — Validation plan chosen
@@ -224,3 +223,42 @@ Proposed folds, balanced by image count while keeping groups whole:
 1. Implement the fold splitter and annotation converter.
 2. Add PyTorch dependencies.
 3. Train the first fold and measure actual runtime before scheduling the remaining three.
+
+## 2026-11-27 — Fold and label preparation (part 5)
+
+### Goal
+
+Convert DeepPCB annotations and folds into a format the trainer can read.
+
+### Implemented
+
+- Added `src/prepare_data.py`. It loads all 1,500 pairs, repairs the stale image paths, groups them by `groupNNNNN`, and writes four YOLO dataset YAML files under ignored `data/yolo`.
+- Added `src/visualize_labels.py` and saved `assets/images/yolo_label_check.png`.
+- Copied 1,500 images into `data/yolo/images` and wrote 1,500 matching label files into `data/yolo/labels`.
+
+### Conversion
+
+DeepPCB `x1 y1 x2 y2 type` became YOLO `class x_center y_center width height`, normalised by 640. Type 1–6 became class 0–5.
+
+Example: `409 394 435 422 3` → `2 0.659375 0.637500 0.040625 0.043750`.
+
+### Fold counts
+
+| Fold | Train | Validation |
+| --- | --- | --- |
+| 1 | 1,101 | 399 |
+| 2 | 1,172 | 328 |
+| 3 | 1,105 | 395 |
+| 4 | 1,122 | 378 |
+
+The image and label directories each contain exactly 1,500 files.
+
+### Problems
+
+- Stale split paths were repaired as in earlier stages.
+
+### Next steps
+
+1. Add PyTorch/Ultralytics dependencies.
+2. Train fold 1 on the RTX laptop and measure runtime.
+3. Review failure cases before training the remaining folds.

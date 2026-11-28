@@ -48,6 +48,7 @@ Python, OpenCV, NumPy, Matplotlib, PyTorch, ONNX, ONNX Runtime, Git/GitHub, Linu
 | GitHub repository and initial documentation | Done |
 | DeepPCB download and annotation inspection | Done — format and splits verified |
 | Classical CV baseline | Done — measured on 500 test images |
+| 4-fold group data preparation | Done — labels converted and folds written |
 | Model training and evaluation | Not started |
 | ONNX export and Raspberry Pi deployment | Not started |
 | Performance benchmarking | Not started |
@@ -60,7 +61,9 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-On Linux/Raspberry Pi, activation is `source .venv/bin/activate`. Dataset download and model files are deliberately not committed; instructions will be added when the dataset format is known.
+On Linux/Raspberry Pi, activation is `source .venv/bin/activate`. The dataset and model files are deliberately not committed. Clone DeepPCB into `data/deeppcb/upstream`, then run `python src/prepare_data.py` to generate the 4 folds and YOLO labels under `data/yolo`.
+
+Training dependencies are listed separately in `requirements-train.txt` so the Raspberry Pi does not need to install PyTorch. Install them only on the machine with the NVIDIA GPU.
 
 ## Documentation
 
@@ -77,5 +80,6 @@ On Linux/Raspberry Pi, activation is `source .venv/bin/activate`. Dataset downlo
 - [Annotated DeepPCB sample](assets/images/deeppcb_sample_annotated.png) — tested image with ground-truth boxes beside its defect-free template.
 - [Baseline vs. ground truth](assets/images/baseline_vs_ground_truth.png) — red boxes from image differencing, green boxes from the dataset annotation.
 - [Baseline metrics](benchmarks/baseline_metrics.json) — precision, recall and F1 on the 500-image test split.
+- [YOLO label check](assets/images/yolo_label_check.png) — converted annotations drawn on a DeepPCB image.
 
-No performance or accuracy numbers are claimed yet. Measurements will be recorded in `docs/results.md` only after they are taken.
+Baseline numbers are measured and recorded above. Model accuracy and runtime numbers are not claimed yet; they will be recorded in `docs/results.md` only after they are taken.
