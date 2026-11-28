@@ -47,7 +47,8 @@ The provisional pipeline and data/benchmark paths are recorded in the [README ar
 
 ## Constraints and open questions
 
-- DeepPCB annotation format, image sizes, and train/test split must be inspected before selecting the model. No training code will be written before that.
+- DeepPCB has been inspected: 640×640 test/template pairs, whitespace-separated `x1 y1 x2 y2 type` boxes, 1,000/500 official split. Two caveats: split image paths need a `_test.jpg` suffix, and some `groupNNNNN` prefixes occur in both splits. The split policy (official vs. group-disjoint) is still an open decision.
+- Training requires another laptop with an RTX GPU; this laptop has only integrated Intel Iris Xe graphics.
 - Raspberry Pi OS version, ONNX Runtime availability, and storage must be checked on the Pi itself.
 - Camera/webcam input is optional and only after file-based inference works.
 

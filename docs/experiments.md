@@ -25,10 +25,11 @@ Status: plan only. No measurements have been taken; every value must be filled i
 | --- | --- |
 | Dev laptop CPU / RAM | Intel i7-1165G7, 16 GB (confirmed) |
 | Dev laptop GPU | Intel Iris Xe (no CUDA) |
+| Training laptop GPU / RAM | RTX GPU, 16 GB system RAM |
 | Raspberry Pi 4 | 4 GB RAM (OS version and thermals TBD) |
 | Python / PyTorch / ONNX Runtime versions | TBD |
-| Dataset version and split | TBD |
-| Input resolution | TBD |
+| Dataset version and split | DeepPCB upstream clone; official 1000/500 split (group overlap noted); final policy TBD |
+| Input resolution | 640×640 test/template pairs |
 
 ## Planned comparisons
 

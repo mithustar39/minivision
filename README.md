@@ -49,7 +49,7 @@ This diagram is a plan, not a description of finished code. It will change where
 | --- | --- |
 | Development environment inspection | Done |
 | GitHub repository and initial documentation | Done |
-| DeepPCB download and annotation inspection | Not started |
+| DeepPCB download and annotation inspection | Done — format and splits verified |
 | Classical CV baseline | Not started |
 | Model training and evaluation | Not started |
 | ONNX export and Raspberry Pi deployment | Not started |
@@ -71,5 +71,13 @@ On Linux/Raspberry Pi, activation is `source .venv/bin/activate`. Dataset downlo
 - [Development log](docs/devlog.md) — what was done, problems encountered, next steps.
 - [Experiments](docs/experiments.md) — setup, hypotheses, benchmark methodology.
 - [Results](docs/results.md) — measured outcomes and limitations.
+
+## Development workflow
+
+Each working increment gets a small commit with a descriptive message and is pushed to `origin/main`. Broken intermediate states stay local. No synthetic or placeholder commits are added just to make the history look busy.
+
+## Evidence
+
+- [Annotated DeepPCB sample](assets/images/deeppcb_sample_annotated.png) — tested image with ground-truth boxes beside its defect-free template.
 
 No performance or accuracy numbers are claimed yet. Measurements will be recorded in `docs/results.md` only after they are taken.
