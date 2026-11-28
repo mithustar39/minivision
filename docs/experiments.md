@@ -39,4 +39,4 @@ Status: plan only. No measurements have been taken; every value must be filled i
 
 ## Current evidence
 
-None yet. See [results.md](results.md) once measurements exist.
+Initial qualitative evidence only: the differencing baseline was run on three sample images and compared visually with ground-truth boxes. No aggregate metric has been computed. See [results.md](results.md) for measured results when they exist.

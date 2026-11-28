@@ -39,7 +39,7 @@ The provisional pipeline and data/benchmark paths are recorded in the [README ar
 
 | Decision | Reason | Status |
 | --- | --- | --- |
-| Classical CV baseline before ML | Gives a reference point and teaches what simple differencing can/cannot do | Planned |
+| Classical CV baseline before ML | Gives a reference point and teaches what simple differencing can/cannot do | Implemented — qualitative check |
 | Use DeepPCB as the initial dataset | Public dataset with visible-defect annotations and aligned image pairs | Not yet inspected |
 | PyTorch → ONNX for deployment | Trains locally; ONNX Runtime supports x86 and ARM | Planned |
 | Keep datasets and weights out of Git | Large binary files would bloat repository history; download/generate them instead | Applied in `.gitignore` |

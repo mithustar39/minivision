@@ -47,7 +47,7 @@ Python, OpenCV, NumPy, Matplotlib, PyTorch, ONNX, ONNX Runtime, Git/GitHub, Linu
 | Development environment inspection | Done |
 | GitHub repository and initial documentation | Done |
 | DeepPCB download and annotation inspection | Done — format and splits verified |
-| Classical CV baseline | Not started |
+| Classical CV baseline | Done — initial qualitative comparison |
 | Model training and evaluation | Not started |
 | ONNX export and Raspberry Pi deployment | Not started |
 | Performance benchmarking | Not started |
@@ -75,5 +75,6 @@ On Linux/Raspberry Pi, activation is `source .venv/bin/activate`. Dataset downlo
 ## Evidence
 
 - [Annotated DeepPCB sample](assets/images/deeppcb_sample_annotated.png) — tested image with ground-truth boxes beside its defect-free template.
+- [Baseline vs. ground truth](assets/images/baseline_vs_ground_truth.png) — red boxes from image differencing, green boxes from the dataset annotation.
 
 No performance or accuracy numbers are claimed yet. Measurements will be recorded in `docs/results.md` only after they are taken.

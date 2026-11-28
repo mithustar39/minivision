@@ -74,3 +74,47 @@ Record the updated constraints and inspect the actual DeepPCB files before choos
 1. Decide the split policy (official vs. group-disjoint).
 2. Build the OpenCV differencing baseline using the aligned test/template pairs.
 3. Only after that, choose a model approach.
+
+## 2026-11-27 — Classical OpenCV baseline (part 3)
+
+### Goal
+
+Build the first real detection code: use the aligned template to find suspect regions without any machine learning.
+
+### Implemented
+
+- Added `src/cv_baseline.py`. It accepts `--test`, `--template`, optional `--annotation`, and `--output`, plus `--threshold` and `--min-area`.
+- The pipeline is: grayscale difference → threshold → morphological opening → dilation → contours → bounding boxes above a minimum area.
+- Green boxes are ground truth (when an annotation file is supplied); red boxes are baseline predictions.
+- Saved `assets/images/baseline_vs_ground_truth.png` as evidence.
+
+### How parameters were chosen
+
+A probe on sample `20085000` showed 8,272 non-zero difference pixels and a maximum difference of 255. Thresholds of 50, 100, and 150 produced identical contours, so 50 was chosen. A 3×3 opening removes specks; a 3×3 dilation joins nearby pieces. These are starting values, not tuned results.
+
+### Results (qualitative, not a benchmark)
+
+| Image | Ground-truth boxes | Baseline candidates |
+| --- | --- | --- |
+| 20085000 | 6 | 7 |
+| 20085001 | 7 | 3 |
+| 20085002 | 7 | 5 |
+
+Some candidates merge two nearby defects or land on alignment noise; several real defects are missed. This confirms the baseline has value as a reference but is not reliable detection.
+
+### Decisions
+
+- Keep parameters as command-line arguments so experiments do not require editing code.
+- Do not compute precision/recall yet; the goal at this stage is visual understanding.
+
+
+### Problems
+
+- Dilation merges adjacent defects into one large box; skipping dilation produces many small fragments.
+- Low candidate counts on samples 20085001 and 20085002 show that a single global threshold does not handle all images well.
+
+### Next steps
+
+1. Review the comparison image visually.
+2. Decide the split policy before any training.
+3. Choose a model approach.
